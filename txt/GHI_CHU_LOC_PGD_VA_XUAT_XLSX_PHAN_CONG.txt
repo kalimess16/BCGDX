@@ -1,0 +1,5 @@
+Cập nhật:
+- Menu Phân công CB phụ trách ĐGDX đã thêm bộ lọc theo PGD/POS.
+- User cấp 2 chỉ xem và xuất dữ liệu của đơn vị mình.
+- Nút Xuất Excel của menu Phân công nay xuất file .xlsx thật.
+- Thêm file mẫu Excel: mau_bieu/phan_cong_can_bo.xlsx.

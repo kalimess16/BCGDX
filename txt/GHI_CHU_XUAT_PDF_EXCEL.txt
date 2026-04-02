@@ -1,0 +1,30 @@
+GHI CHÚ BỔ SUNG CHỨC NĂNG XUẤT PDF / EXCEL
+
+1. Mẫu Excel dùng để xuất:
+- mau_bieu/giaobangdx_PGD.xlsx
+- mau_bieu/giaobangdx_TONGHOP.xlsx
+- mau_bieu/sinhhoatto_PGD.xlsx
+- mau_bieu/sinhhoatto_TONGHOP.xlsx
+
+2. Xuất Excel:
+- File sinh ra là định dạng .xlsx thật, giữ nguyên bố cục và định dạng từ file mẫu.
+- Máy chủ cần bật extension PHP ZipArchive.
+
+3. Xuất PDF:
+- Chương trình xuất PDF trực tiếp bằng thư viện đặt trong thư mục tcpdf.
+- Không còn dùng cách tạo Excel rồi chuyển đổi sang PDF.
+- Bộ font TimeVN được đặt trong thư mục tcpdf/font và dùng trực tiếp khi sinh PDF.
+- Không cần cài LibreOffice để xuất PDF.
+
+4. Thư mục tcpdf:
+- tcpdf/tcpdf.php: lớp xuất PDF dùng nội bộ cho chương trình.
+- tcpdf/font/timesvn.ttf
+- tcpdf/font/timesvnb.ttf
+- tcpdf/font/timesvnbi.ttf
+- tcpdf/font/timesvn.php
+- tcpdf/font/timesvnb.php
+- tcpdf/font/timesvnbi.php
+
+- Đã sửa xuất Excel .xlsx theo mẫu để ghi dữ liệu trực tiếp vào file mẫu
+- Đã bổ sung cột Ngày giao dịch xã vào phần tổng hợp giao ban trên cả PDF và Excel
+- PDF tổng hợp đã thêm phần ký LẬP BẢNG / KIỂM SOÁT dưới bảng dữ liệu

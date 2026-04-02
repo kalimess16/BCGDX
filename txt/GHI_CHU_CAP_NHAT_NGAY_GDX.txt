@@ -1,0 +1,8 @@
+CẬP NHẬT NGÀY GIAO DỊCH XÃ VÀ XUẤT TỔNG HỢP
+
+- Đã bổ sung cột ngay_gdx trong bảng diem_gdx
+- Đã bổ sung cột ngay_gdx trong bảng bao_cao_giao_ban
+- Màn hình nhập giao ban lấy ngày từ danh mục điểm GDX và cho phép sửa
+- File PDF/Excel tổng hợp giao ban đã lấy theo ngày giao dịch xã thực tế
+- PDF đã thêm phần ký: LẬP BẢNG / KIỂM SOÁT dưới bảng dữ liệu
+- File nguồn diem_gdx.xlsx hiện không có cột ngày, nên dữ liệu seed mặc định ngay_gdx = 1 và có thể chỉnh lại trong menu Danh mục Điểm GDX

@@ -1,0 +1,60 @@
+HƯỚNG DẪN CÀI ĐẶT CHƯƠNG TRÌNH BÁO CÁO GDX
+
+1. YÊU CẦU MÔI TRƯỜNG
+- PHP 7.4 trở lên
+- MySQL / MariaDB
+- Extension mysqli
+- Trình duyệt web hiện đại
+
+2. CẤU TRÚC GÓI CÀI ĐẶT
+- cai_dat_csdl.sql: tạo mới toàn bộ CSDL và nạp dữ liệu mẫu
+- cap_nhat_diem_gdx_tu_excel.sql: cập nhật lại danh mục điểm GDX và POS từ file Excel mới
+- cap_nhat_chuc_nang_pos.sql: cập nhật chức năng POS, user, phân công cán bộ
+- cap_nhat_giao_dien_va_truong_giao_ban.sql: cập nhật giao diện và các trường phát sinh
+- du_lieu_nguon_diem_gdx.xlsx: file nguồn danh mục điểm giao dịch xã
+- icon_diem_gdx.svg: icon dùng cho chương trình
+- Các file .php: mã nguồn hệ thống
+
+3. CÀI MỚI TỪ ĐẦU
+Bước 1: Tạo database MySQL, ví dụ ten database = bcgdx
+Bước 2: Mở file cau_hinh.php và sửa các thông số kết nối
+Bước 3: Import file cai_dat_csdl.sql vào database
+Bước 4: Chép toàn bộ thư mục BCGDX vào thư mục web server
+Bước 5: Truy cập chương trình bằng trình duyệt
+
+4. CẬP NHẬT HỆ THỐNG ĐANG DÙNG
+Nếu hệ thống đã cài sẵn và chỉ cần cập nhật lại danh mục điểm giao dịch xã theo file Excel mới:
+- Sao lưu database trước khi cập nhật
+- Chạy file cap_nhat_diem_gdx_tu_excel.sql
+
+Script này sẽ:
+- Làm mới toàn bộ bảng diem_gdx theo đúng file diem_gdx.xlsx mới nhất và bổ sung cột ngay_gdx (mặc định 1 nếu file nguồn chưa có ngày)
+- Làm mới lại bảng danh_muc_pos theo dữ liệu POS trong file nguồn
+- Tự bổ sung cột ma_xa vào bảng diem_gdx nếu hệ thống cũ chưa có
+- Nạp 280 điểm giao dịch xã
+- Nạp 24 POS
+
+5. TÀI KHOẢN MẶC ĐỊNH
+- admin / 123456
+- supermod / 123456
+
+6. GHI CHÚ
+- Bảng diem_gdx hiện lưu thêm mã xã/phường (ma_xa) theo cột MAXA của file Excel mới
+- Dữ liệu danh mục điểm GDX hiện lấy từ file Excel mới nhất người dùng cung cấp
+
+
+CẬP NHẬT LIÊN THÔNG MÃ XÃ CHO PHÂN CÔNG VÀ BÁO CÁO SINH HOẠT TỔ
+- Nếu hệ thống đang chạy: sau khi cập nhật file PHP, chạy thêm script cap_nhat_phan_cong_ma_xa_va_sinh_hoat_to.sql
+- Script này bổ sung cột ma_xa cho bảng phan_cong_can_bo và đồng bộ dữ liệu từ bảng diem_gdx
+- Sau khi chạy xong, màn hình Nhập báo cáo sinh hoạt tổ TK&VV sẽ lấy Xã/Phường theo mã xã + tên xã từ chính bảng phan_cong_can_bo
+
+
+7. XUẤT EXCEL / PDF CHO TỔNG HỢP BÁO CÁO
+- Xuất Excel dùng đúng file mẫu .xlsx đặt trong thư mục mau_bieu
+- Máy chủ cần bật extension PHP ZipArchive để tạo file .xlsx đúng chuẩn
+- Xuất PDF dùng trực tiếp thư mục tcpdf của chương trình, không cần LibreOffice
+- Bộ font TimeVN nằm trong tcpdf/font và được nhúng trực tiếp vào file PDF
+- Máy chủ không cần kết nối internet để xuất PDF
+- Thư mục tcpdf chứa lớp xuất PDF và các font TimeVN đi kèm
+
+- cap_nhat_ngay_gdx_va_xuat_tong_hop.sql: bổ sung cột ngay_gdx cho diem_gdx, bổ sung ngay_gdx cho bao_cao_giao_ban và đồng bộ dữ liệu cũ

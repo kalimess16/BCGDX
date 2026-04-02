@@ -1,0 +1,5 @@
+Cập nhật quyền truy cập menu Tổng hợp báo cáo cấp TP
+
+- Sửa trang tong_hop_tp.php: user cấp 3 (cap_3 / CAP_3) được truy cập đúng chức năng Tổng hợp báo cáo cấp TP.
+- Chuẩn hóa cap_do khi đăng nhập và khi kiểm tra quyền để tránh lỗi do dữ liệu lưu dạng CAP_1/CAP_2/CAP_3 viết hoa.
+- Sửa truy vấn danh sách cán bộ cấp 1 trong phân công để nhận cả cap_1 và CAP_1.

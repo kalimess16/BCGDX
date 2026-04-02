@@ -1,0 +1,7 @@
+CẬP NHẬT DANH MỤC ĐIỂM GDX THEO FILE diem_gdx.xlsx
+
+- Đã cập nhật lại bảng diem_gdx theo file Excel mới người dùng cung cấp
+- Số lượng điểm giao dịch xã: 280 dòng
+- Số lượng POS tại chi nhánh: 24 dòng
+- Đã bổ sung cột ma_xa trong bảng diem_gdx để lưu đúng dữ liệu MAXA từ file nguồn
+- Đã cập nhật lại file cai_dat_csdl.sql và cap_nhat_diem_gdx_tu_excel.sql
